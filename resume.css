@@ -1,0 +1,138 @@
+/* 이력서 전용 스타일. 공통 토큰·헤더·푸터는 portfolio.css(포트폴리오 style.css 원본)를 그대로 사용해요. */
+
+/* Header */
+.resume-mark{font-size:15px;font-weight:650;letter-spacing:-.03em;display:flex;align-items:baseline;gap:8px}
+.resume-mark span{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+.print-button{border:1px solid var(--line);background:none;border-radius:999px;font-size:12px;padding:6px 14px;color:var(--muted)}
+.print-button:hover{color:var(--text);border-color:color-mix(in srgb,var(--text) 40%,transparent)}
+
+/* Hero: 포트폴리오 히어로와 같은 커버 아트, 높이만 이력서에 맞게 */
+.resume-hero .hero-facts a{color:inherit}
+
+/* Sections */
+.resume-section{padding-bottom:24px}
+.resume-section+.resume-section{border-top:0}
+.resume-section:last-child{padding-bottom:128px}
+.resume-en{font-size:13px;color:var(--muted);margin-top:2px}
+.resume-body{min-width:0}
+.resume-lede{font-size:17px;line-height:1.95;word-break:keep-all}
+.resume-sub{font-size:13px;color:var(--muted);margin-top:24px}
+.resume-chips{max-width:none!important;margin-top:12px!important}
+.resume-chips-lg li{font-size:13px!important;line-height:13px!important;padding:8px 12px!important}
+
+/* Company + projects */
+.company .essay-title span{font-size:14px}
+.resume-projects{display:flex;flex-direction:column}
+.resume-project{display:grid;grid-template-columns:minmax(0,1fr) 168px;column-gap:32px;align-items:start;padding:28px 0;border-bottom:1px solid var(--line)}
+.resume-project:first-child{padding-top:8px}
+.rp-main{min-width:0;display:flex;flex-direction:column}
+.rp-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.rp-head .essay-no{font-size:13px;font-weight:600;color:rgba(255,255,255,.6);margin:0}
+.rp-date{font-size:13px;color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
+.rp-title{font-size:20px;line-height:1.45;font-weight:600;letter-spacing:-.035em;margin:6px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;word-break:keep-all}
+.rp-text{font-size:15px;line-height:1.85;color:#a1a1a6;margin-top:14px;word-break:keep-all}
+.rp-text+.rp-text{margin-top:6px}
+.rp-list{margin:16px 0 0;padding:16px 18px 16px 34px;background:color-mix(in srgb,var(--text) 4%,transparent);border-radius:10px;font-size:14px;line-height:1.8;color:#c9c5cb;word-break:keep-all}
+.rp-list li+li{margin-top:4px}
+.rp-results{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.rp-results div{flex:1 1 160px;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.rp-results dt{font-size:12px;color:var(--muted)}
+.rp-results dd{font-size:24px;font-weight:650;letter-spacing:-.04em;margin-top:2px}
+.rp-skills{font-size:13px;color:#a1a1a6;margin-top:16px;line-height:1.7}
+.rp-skills span{color:var(--muted);margin-right:10px;font-weight:600}
+.rp-link{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted);margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:2px;width:fit-content}
+.rp-link:hover{color:var(--text);border-color:var(--text)}
+.ext-icon{flex:none}
+.rp-thumb{display:block;border-radius:8px;overflow:hidden;background:var(--surface);aspect-ratio:1;margin-top:4px}
+.rp-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.rp-thumb:hover img{transform:scale(1.04)}
+
+/* Simple rows (학력, AI, 링크) */
+.resume-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.resume-row:first-child{border-top:1px solid var(--line)}
+.resume-row h3{font-size:18px;font-weight:600;letter-spacing:-.03em;line-height:1.45;word-break:keep-all}
+.resume-row p{font-size:14px;color:#a1a1a6;margin-top:2px}
+.resume-row-meta{display:flex;align-items:center;gap:12px;flex:none;font-size:13px;color:var(--muted)}
+.resume-row-meta .rp-link{margin-top:0}
+
+.footer-meta a{color:inherit}
+.footer-meta a:hover{color:var(--text)}
+
+@media(max-width:800px){
+ .print-button{display:none}
+ .resume-project{grid-template-columns:minmax(0,1fr) 96px;column-gap:18px}
+ .rp-title{font-size:18px}
+ .rp-head{flex-direction:column;gap:0}
+}
+@media(max-width:480px){
+ .resume-mark span{display:none}
+ .resume-project{grid-template-columns:1fr}
+ .rp-thumb{display:none}
+ .rp-list{padding:14px 14px 14px 30px;font-size:13px}
+ .rp-results dd{font-size:21px}
+ .resume-row{flex-direction:column;align-items:flex-start;gap:8px}
+ .resume-row h3{font-size:16px}
+}
+
+/* Print / PDF 저장: 밝은 배경의 A4 이력서 */
+@page{size:A4;margin:14mm 14mm 16mm}
+@media print{
+ :root{--bg:#fff;--text:#141114;--muted:#6b636e;--line:#e3dde6;--surface:#f4f1f5;color-scheme:light}
+ html,body{background:#fff!important;color:#141114}
+ .site-header,.skip,.cover-art,.print-button,.rp-thumb,.resume-project .rp-link,#ai .rp-link,.copy-email,.status,.footer-meta{display:none!important}
+ .resume-hero{min-height:0!important;background:#fff!important;color:#141114!important;padding:0}
+ .resume-hero .hero-inner{min-height:0!important;padding:0!important}
+ .resume-hero .hero-facts{border-top:2px solid #141114;padding:16px 0 20px!important}
+ .hero-facts::before,.hero-facts::after{background:#e3dde6!important}
+ .resume-hero .hero-inner{padding-left:0!important;padding-right:0!important}
+ .resume-hero .hero-facts dt,.resume-hero .hero-facts span{color:#6b636e!important}
+ .resume-hero .hero-facts strong{color:#141114!important;font-size:14px}
+ .resume-hero h1.sr-only{position:static;width:auto;height:auto;clip:auto;font-size:24px;margin:0 0 10px}
+ .wrap{width:100%!important}
+ .resume-section{display:grid!important;grid-template-columns:110px minmax(0,1fr)!important;gap:0 24px!important;padding:18px 0 0!important;margin:0!important;max-width:none!important;width:100%!important}
+ .resume-section::after{content:none!important}
+ .resume-section>.story-side{grid-column:1!important}
+ .resume-section>.story-body{grid-column:2!important;max-width:none!important}
+ .cover-art{background:none!important}
+ .contact .wrap{padding:0!important}
+ .resume-section:last-child{padding-bottom:12px!important}
+ .story-label,.rp-head .essay-no,.about-essay .essay-no,.essay-no{color:#6b636e!important}
+ .story-name{font-size:17px}
+ .essay-title{font-size:18px;padding-bottom:10px;margin-bottom:10px}
+ .rp-text,.rp-list,.rp-skills,.resume-row p{color:#3b353e!important}
+ .rp-list{background:#f6f3f7}
+ .gal-badge{background:#f1e6f3!important;color:#7a2f86!important}
+ .about-skills li{background:#f1eef3!important;color:#3b353e!important}
+ .resume-project{grid-template-columns:1fr;padding:14px 0;break-inside:avoid}
+ .resume-row{break-inside:avoid;padding:12px 0}
+ .rp-title{font-size:16px}
+ .rp-text{font-size:12.5px;margin-top:8px}
+ .rp-list{font-size:12px}
+ .resume-lede{font-size:14px}
+ .reveal,.will-reveal{opacity:1!important;transform:none!important}
+ .contact{background:#fff;border-top:1px solid var(--line);padding:12px 0 0!important;margin-top:16px!important;break-inside:avoid}
+ .contact h2{display:none}
+ .contact .eyebrow{color:#6b636e!important}
+ .contact-bottom{margin-top:10px}
+ .contact-bottom .email-link,.phone-link{font-size:13px!important}
+ a{color:inherit!important}
+ .resume-project.is-featured{break-inside:auto}
+ .contact h2,.contact a,.contact .email-link,.phone-link{color:#141114!important}
+ #links .rp-link{border:0;color:#141114!important}
+ #links .ext-icon{display:none}
+}
+
+/* story-body p 기본 여백(28px) 대신 이력서용 간격 */
+.resume .story-body p.rp-text{margin:14px 0 0;font-size:15px;line-height:1.85;color:#a1a1a6}
+.resume .story-body p.rp-text+p.rp-text{margin-top:6px}
+.resume .story-body p.rp-skills{margin:16px 0 0;font-size:13px;line-height:1.7;color:#a1a1a6}
+.resume .story-body p.resume-sub{margin:24px 0 0;font-size:13px;color:var(--muted)}
+.resume .story-body p.resume-lede{margin:0}
+.resume .story-body .resume-row p{margin:2px 0 0;font-size:14px;line-height:1.6;color:#a1a1a6}
+.resume .about-essay .rp-head p.essay-no{font-size:13px;line-height:20px;margin:0}
+
+/* 짧은 섹션은 위 여백을 줄여요 */
+@media(min-width:801px){body:has(main.home) .resume-section:is(#education,#ai,#skills,#links){padding-top:80px}}
+@media(max-width:800px){
+ body:has(main.home) .resume-section{row-gap:24px;padding-top:56px}
+}
