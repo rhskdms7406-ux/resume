@@ -1,11 +1,18 @@
 import fs from 'node:fs/promises';
 import {PORTFOLIO, profile, career, education, ai, skills} from './resume.mjs';
 
+// 배포 위치: GitHub Pages는 /resume/ 아래에서 열려요 (BASE_PATH=/resume/). 기본값은 /
+const BASE = (process.env.BASE_PATH || '/').replace(/\/?$/, '/');
 const out = new URL('./dist/', import.meta.url);
 await fs.rm(out, {recursive: true, force: true});
 await fs.mkdir(out, {recursive: true});
 await fs.cp(new URL('./assets/', import.meta.url), new URL('./assets/', out), {recursive: true});
-for (const name of ['portfolio.css', 'resume.css', 'resume.js', 'favicon.svg']) await fs.copyFile(new URL(name, import.meta.url), new URL(name, out));
+for (const name of ['resume.js', 'favicon.svg']) await fs.copyFile(new URL(name, import.meta.url), new URL(name, out));
+for (const name of ['portfolio.css', 'resume.css']) {
+  const css = await fs.readFile(new URL(name, import.meta.url), 'utf8');
+  await fs.writeFile(new URL(name, out), css.replace(/url\((['"]?)\/(?!\/)/g, `url($1${BASE}`));
+}
+const based = html => html.replace(/(\s(?:src|href)=")\/(?!\/)/g, `$1${BASE}`);
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const br = s => esc(s).replace(/\n/g, '<br>');
@@ -59,7 +66,7 @@ const title = `${profile.name} · 이력서`;
 const desc = `${profile.intro} ${profile.statement}.`;
 const html = `<!doctype html><html lang="ko" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="profile"><meta name="theme-color" content="#0f0f0f"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/portfolio.css"><link rel="stylesheet" href="/resume.css"><script src="/resume.js" defer></script></head><body id="top">${header}<main id="main" class="home resume">${hero}${about}${careerHtml}${educationHtml}${aiHtml}${skillsHtml}${linksHtml}</main>${footer}<div id="status" role="status" class="status" hidden></div></body></html>`;
 
-await fs.writeFile(new URL('index.html', out), html);
-await fs.writeFile(new URL('404.html', out), html.replace(/<main[\s\S]*<\/main>/, `<main class="wrap not-found" id="main"><p class="eyebrow">404</p><h1>길을 조금 벗어났네요.</h1><p>이력서는 홈에서 볼 수 있어요.</p><a class="button primary" href="/">홈으로 돌아가기</a></main>`));
+await fs.writeFile(new URL('index.html', out), based(html));
+await fs.writeFile(new URL('404.html', out), based(html).replace(/<main[\s\S]*<\/main>/, `<main class="wrap not-found" id="main"><p class="eyebrow">404</p><h1>길을 조금 벗어났네요.</h1><p>이력서는 홈에서 볼 수 있어요.</p><a class="button primary" href="${BASE}">홈으로 돌아가기</a></main>`));
 await fs.writeFile(new URL('robots.txt', out), 'User-agent: *\nAllow: /\n');
 console.log(`Built resume (경력 ${span(totalMonths)}) in dist/`);

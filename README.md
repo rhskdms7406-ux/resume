@@ -17,13 +17,17 @@ npm test        # 빌드 + 깨진 경로 점검
 npm run dev     # http://127.0.0.1:4173
 ```
 
-## Vercel 배포
-1. Vercel → Add New → Project → 이 레포(`resume`) Import
-2. 설정은 `vercel.json`에 들어 있어서 그대로 Deploy 누르면 돼요
-   - Framework: Other · Build: `npm run build` · Output: `dist` · 환경 변수 없음
-3. 원하는 주소가 있으면 Settings → Domains에서 바꿔요 (예: `naeun13-resume.vercel.app`)
+## 배포: GitHub Pages
+주소: https://rhskdms7406-ux.github.io/resume/
 
-CLI로 할 때: `npx vercel` → `npx vercel --prod`
+1. 레포 Settings → Pages → Build and deployment → Source를 **GitHub Actions**로 (처음 한 번만)
+2. main에 푸시하면 `.github/workflows/pages.yml`이 빌드·점검 후 자동 배포해요
+   - Actions 탭에서 진행 상황을 볼 수 있어요. 수동 실행은 Run workflow
+
+로컬에서 Pages와 같은 경로로 빌드: `BASE_PATH=/resume/ npm test`
+
+### (선택) Vercel
+나중에 Vercel로 옮기려면 Import만 하면 돼요. 설정은 `vercel.json`에 있고 BASE_PATH 없이 `/`로 빌드돼요.
 
 ## PDF 저장
 상단의 **PDF 저장** 버튼(또는 브라우저 인쇄)을 누르면 밝은 배경의 A4 2페이지 이력서로 저장돼요.
